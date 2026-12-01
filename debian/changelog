@@ -1,3 +1,9 @@
+dde-session-ui (6.0.51.1001+pajil) unstable; urgency=medium
+
+  * fix: register the user notice for Greeter account entry
+
+ -- chenyuanbo <chenyuanbo@uniontech.com>  Mon, 01 Dec 2026 19:36:00 +0800
+
 dde-session-ui (6.0.51.1000+pajil) unstable; urgency=medium
 
   * feat: migrate pre-login user notice to Qt6
