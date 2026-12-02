@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2015 - 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2015 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -11,12 +11,13 @@
 #include <QDBusConnection>
 
 class QLabel;
+class QScreen;
 class Window : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit Window(QWidget *parent = nullptr);
+    explicit Window(QScreen *screen = nullptr);
     ~Window();
     bool SleepLock();
 
@@ -37,7 +38,7 @@ class LowPowerAdaptor : public QDBusAbstractAdaptor {
     Q_CLASSINFO("D-Bus Interface", "org.deepin.dde.LowPower1")
 
 public:
-    explicit LowPowerAdaptor(Window * parent);
+    explicit LowPowerAdaptor(QObject *parent);
     ~LowPowerAdaptor();
 
 public slots:

@@ -4,9 +4,26 @@
 
 set(Lowpower_Name dde-lowpower)
 
+find_package(Qt6 REQUIRED COMPONENTS WaylandClient)
+pkg_check_modules(WAYLAND_PROTOCOLS REQUIRED wayland-protocols>=1.43)
+pkg_get_variable(WAYLAND_PROTOCOLS_DATADIR wayland-protocols pkgdatadir)
+
 add_executable(${Lowpower_Name}
     ${Lowpower_SRCS}
     main.cpp
+    images.qrc
+    shortcutinhibition.cpp
+    shortcutinhibition.h
+    waylandoverlay.cpp
+    waylandoverlay.h
+)
+
+qt_generate_wayland_protocol_client_sources(${Lowpower_Name}
+    PRIVATE_CODE
+    FILES
+        ${WAYLAND_PROTOCOLS_DATADIR}/staging/xdg-toplevel-tag/xdg-toplevel-tag-v1.xml
+        ${WAYLAND_PROTOCOLS_DATADIR}/stable/xdg-shell/xdg-shell.xml
+        ${WAYLAND_PROTOCOLS_DATADIR}/unstable/keyboard-shortcuts-inhibit/keyboard-shortcuts-inhibit-unstable-v1.xml
 )
 
 target_include_directories(${Lowpower_Name} PUBLIC
@@ -15,6 +32,8 @@ target_include_directories(${Lowpower_Name} PUBLIC
 
 target_link_libraries(${Lowpower_Name} PRIVATE
     ${Lowpower_Libraries}
+    Qt6::GuiPrivate
+    Qt6::WaylandClient
 )
 
 ## bin
