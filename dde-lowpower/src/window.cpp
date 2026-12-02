@@ -13,9 +13,10 @@
 #include <QTimer>
 #include <QGuiApplication>
 #include <QScreen>
+#include <QVBoxLayout>
 
-Window::Window(QWidget *parent)
-    : QWidget(parent)
+Window::Window(QScreen *screen)
+    : QWidget()
     , m_image(new QLabel(this))
     , m_text(new QLabel(tr("Low battery, please plug in"), this))
     , m_bSleepLock(false)
@@ -23,8 +24,16 @@ Window::Window(QWidget *parent)
     setAccessibleName("Window");
     m_image->setAccessibleName("LowPowerImage");
     m_text->setAccessibleName("LowPowerText");
-    // set window flags as dde-lock, so we can easily cover it.
-    setWindowFlags(Qt::WindowStaysOnTopHint | Qt::X11BypassWindowManagerHint);
+
+    if (screen) {
+        setWindowFlags(Qt::Window | Qt::FramelessWindowHint);
+        setScreen(screen);
+        // Qt selects the screen from the window geometry when it creates the native window.
+        setGeometry(screen->geometry());
+    } else {
+        // Set window flags as dde-lock, so we can easily cover it.
+        setWindowFlags(Qt::WindowStaysOnTopHint | Qt::X11BypassWindowManagerHint);
+    }
 
     const qreal ratio = devicePixelRatioF();
     const QString iconPath = qt_findAtNxFile(":/images/lowpower.png", ratio);
@@ -34,14 +43,31 @@ Window::Window(QWidget *parent)
     m_image->setPixmap(m_pix);
     m_text->setStyleSheet("QLabel{ color:#ff8000; font-size:15px }");
 
-    setupSize();
+    if (screen) {
+        auto *layout = new QVBoxLayout(this);
+        layout->addStretch();
+        layout->addWidget(m_image, 0, Qt::AlignHCenter);
+        layout->addWidget(m_text, 0, Qt::AlignHCenter);
+        layout->addStretch();
+    } else {
+        setupSize();
+        QDBusInterface power("org.deepin.dde.Power1",
+                             "/org/deepin/dde/Power1",
+                             "org.deepin.dde.Power1",
+                             QDBusConnection::sessionBus(), this);
+        m_bSleepLock = power.property("SleepLock").toBool();
+    }
     setStyleSheet("Window { background: black }");
 
-    QDBusConnection::sessionBus().connect("org.deepin.dde.LockFront1",
-                                              "/org/deepin/dde/LockFront1",
-                                              "org.deepin.dde.LockFront1",
-                                              "Visible",
-                                              this, SLOT(HideShowToRaise(bool)));
+    // On Wayland the overlay is kept on top by the compositor (privileged-overlay
+    // tag), so the legacy fallback window must not be woken up by the lock front.
+    if (!qApp->platformName().startsWith(QLatin1String("wayland"))) {
+        QDBusConnection::sessionBus().connect("org.deepin.dde.LockFront1",
+                                                  "/org/deepin/dde/LockFront1",
+                                                  "org.deepin.dde.LockFront1",
+                                                  "Visible",
+                                                  this, SLOT(HideShowToRaise(bool)));
+    }
 }
 
 Window::~Window()
@@ -80,12 +106,6 @@ void Window::setupSize()
     m_text->setFixedSize(screen->geometry().width(), 30);
     m_text->setAlignment(Qt::AlignHCenter);
     m_text->move(0, m_image->y() + m_pix.height());
-
-    QDBusInterface inter2Power("org.deepin.dde.Power1",
-                               "/org/deepin/dde/Power1",
-                               "org.deepin.dde.Power1",
-                               QDBusConnection::sessionBus(), this);
-    m_bSleepLock =  inter2Power.property("SleepLock").toBool();
 }
 
 void Window::HideShowToRaise(bool visible)
@@ -99,7 +119,7 @@ void Window::HideShowToRaise(bool visible)
     }
 }
 
-LowPowerAdaptor::LowPowerAdaptor(Window * parent) :
+LowPowerAdaptor::LowPowerAdaptor(QObject *parent) :
     QDBusAbstractAdaptor(parent)
 {
 
@@ -112,13 +132,21 @@ LowPowerAdaptor::~LowPowerAdaptor()
 
 void LowPowerAdaptor::Raise()
 {
-    Window * w = qobject_cast<Window*>(parent());
-    if (w) {
-        w->raise();
-        w->activateWindow();
-        w->grabMouse();
-        if (!w->SleepLock()) {
-           w->grabKeyboard();
+    const bool wayland = qApp->platformName().startsWith(QLatin1String("wayland"));
+    const auto widgets = QApplication::topLevelWidgets();
+    for (QWidget *widget : widgets) {
+        auto *window = qobject_cast<Window *>(widget);
+        if (!window || !window->isVisible()) {
+            continue;
+        }
+
+        window->raise();
+        window->activateWindow();
+        if (!wayland) {
+            window->grabMouse();
+            if (!window->SleepLock()) {
+                window->grabKeyboard();
+            }
         }
     }
 }
