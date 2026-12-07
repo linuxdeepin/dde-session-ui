@@ -23,7 +23,7 @@
 
 static const QString SOLID_BACKGROUND_COLOR = "#000F27"; // 纯色背景色号
 
-#define DEFAULT_BACKGROUND_PATH "/usr/share/wallpapers/deepin/desktop.jpg"
+#define DEFAULT_BACKGROUND_PATH "/usr/share/backgrounds/default_background.jpg"
 
 namespace {
 
