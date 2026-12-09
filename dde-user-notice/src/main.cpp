@@ -11,7 +11,7 @@
 #include <DGuiApplicationHelper>
 #include <LogManager.h>
 
-#include <QFile>
+#include <QCoreApplication>
 #include <QLocale>
 #include <QScreen>
 #include <QTranslator>
@@ -45,12 +45,35 @@ void setupPalette()
     DGuiApplicationHelper::instance()->setApplicationPalette(pa);
 }
 
+int noticeExitCode(UserNoticeConfig::NoticeStatus status)
+{
+    switch (status) {
+    case UserNoticeConfig::NoticeStatus::Ready:
+        return 0;
+    case UserNoticeConfig::NoticeStatus::Hidden:
+        return 1;
+    case UserNoticeConfig::NoticeStatus::InvalidConfig:
+    case UserNoticeConfig::NoticeStatus::InvalidPath:
+    case UserNoticeConfig::NoticeStatus::UnreadableFile:
+        return 2;
+    }
+    return 2;
+}
+
 } // namespace
 
 int main(int argc, char *argv[])
 {
     if (!QString(qgetenv("XDG_CURRENT_DESKTOP")).toLower().startsWith("deepin")) {
         setenv("XDG_CURRENT_DESKTOP", "Deepin", 1);
+    }
+
+    if (argc > 1 && qstrcmp(argv[1], "--check") == 0) {
+        QCoreApplication app(argc, argv);
+        app.setOrganizationName("deepin");
+        app.setApplicationName("dde-user-notice");
+
+        return noticeExitCode(UserNoticeConfig::load().status);
     }
 
     DApplication app(argc, argv);
@@ -74,19 +97,17 @@ int main(int argc, char *argv[])
     DGuiApplicationHelper::setAttribute(DGuiApplicationHelper::UseInactiveColorGroup, false);
     setupPalette();
 
-    const QString userNoticePath = UserNoticeConfig::noticePath();
-    QFile instructionFile(userNoticePath);
-    if (!instructionFile.exists() || instructionFile.size() <= 0
-            || !instructionFile.open(QIODevice::ReadOnly)) {
-        qWarning() << "User notice file is not readable:" << userNoticePath;
-        return 1;
+    const auto notice = UserNoticeConfig::load();
+    if (notice.status != UserNoticeConfig::NoticeStatus::Ready) {
+        return noticeExitCode(notice.status);
     }
-    instructionFile.close();
 
-    auto createFrame = [](QPointer<QScreen> screen) -> QWidget * {
+    const QString userNoticePath = notice.path;
+
+    auto createFrame = [userNoticePath](QPointer<QScreen> screen) -> QWidget * {
         Q_UNUSED(screen)
         // 所有屏幕共用同一块内容
-        return new FullScreen(PreLoginWindow::instance());
+        return new FullScreen(PreLoginWindow::instance(userNoticePath));
     };
 
     FullScreenManager manager(createFrame);

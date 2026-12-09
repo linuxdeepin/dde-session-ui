@@ -4,8 +4,6 @@
 
 #include "preLoginWindow.h"
 
-#include "noticeconfig.h"
-
 #include <QApplication>
 #include <QDebug>
 #include <QFile>
@@ -42,8 +40,9 @@ QString readNoticeContent(const QString &path)
 
 } // namespace
 
-PreLoginWindow::PreLoginWindow(QWidget *parent)
+PreLoginWindow::PreLoginWindow(const QString &noticePath, QWidget *parent)
     : QFrame(parent)
+    , m_noticePath(noticePath)
     , m_contentLabel(new TextBrowser(this))
     , m_commitButton(new QPushButton(this))
     , m_layout(new QVBoxLayout(this))
@@ -71,8 +70,6 @@ void PreLoginWindow::initUi()
     setLayout(m_layout);
     setContentsMargins(0, 8, 0, 0);
 
-    const QString noticePath = UserNoticeConfig::noticePath();
-
     auto *watcher = new QFutureWatcher<QString>(this);
     connect(watcher, &QFutureWatcher<QString>::finished, this, [this, watcher] {
         const QString content = watcher->result();
@@ -85,7 +82,7 @@ void PreLoginWindow::initUi()
         m_commitButton->setEnabled(true);
         m_commitButton->setFocus();
     });
-    watcher->setFuture(QtConcurrent::run(readNoticeContent, noticePath));
+    watcher->setFuture(QtConcurrent::run(readNoticeContent, m_noticePath));
 
     setFocusPolicy(Qt::FocusPolicy::ClickFocus);
 }
@@ -117,9 +114,9 @@ void PreLoginWindow::keyPressEvent(QKeyEvent *event)
     QWidget::keyPressEvent(event);
 }
 
-PreLoginWindow *PreLoginWindow::instance()
+PreLoginWindow *PreLoginWindow::instance(const QString &noticePath)
 {
-    static PreLoginWindow *instance = new PreLoginWindow();
+    static PreLoginWindow *instance = new PreLoginWindow(noticePath);
     return instance;
 }
 

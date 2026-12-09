@@ -9,6 +9,7 @@
 
 #include <QFrame>
 #include <QPushButton>
+#include <QString>
 #include <QVBoxLayout>
 
 class PreLoginWindow : public QFrame
@@ -16,10 +17,10 @@ class PreLoginWindow : public QFrame
     Q_OBJECT
 
 private:
-    explicit PreLoginWindow(QWidget *parent = nullptr);
+    explicit PreLoginWindow(const QString &noticePath, QWidget *parent = nullptr);
 
 public:
-    static PreLoginWindow *instance();
+    static PreLoginWindow *instance(const QString &noticePath);
     void updateBrowserSize(int width);
 
 protected:
@@ -31,6 +32,7 @@ private:
     void initConnect();
     void acknowledge();
 
+    QString m_noticePath;
     TextBrowser *m_contentLabel;
     QPushButton *m_commitButton;
     QVBoxLayout *m_layout;
