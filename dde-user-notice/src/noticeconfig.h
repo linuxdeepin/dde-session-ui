@@ -6,7 +6,7 @@
 #define NOTICECONFIG_H
 
 #include <DConfig>
-
+#include <QFile>
 #include <QString>
 #include <QVariant>
 
@@ -25,15 +25,43 @@ inline Dtk::Core::DConfig *config()
     return cfg;
 }
 
-inline QVariant value(const QString &key, const QVariant &fallback = QVariant())
+enum class NoticeStatus {
+    Ready,          // 配置有效且须知文件可读
+    Hidden,         // showUserNotice 为 false
+    InvalidConfig,  // DConfig 无效或创建失败
+    InvalidPath,    // userNoticePath 为空
+    UnreadableFile, // 文件不存在、为空或无法读取
+};
+
+struct NoticeResult {
+    NoticeStatus status;
+    QString path;
+};
+
+inline NoticeResult load()
 {
     Dtk::Core::DConfig *cfg = config();
-    return cfg ? cfg->value(key, fallback) : fallback;
-}
+    if (!cfg || !cfg->isValid()) {
+        return {NoticeStatus::InvalidConfig, {}};
+    }
 
-inline QString noticePath()
-{
-    return value(KeyUserNoticePath, QString()).toString();
+    if (!cfg->value(KeyShowUserNotice, false).toBool()) {
+        return {NoticeStatus::Hidden, {}};
+    }
+
+    const QString path = cfg->value(KeyUserNoticePath, QString()).toString();
+    if (path.isEmpty()) {
+        return {NoticeStatus::InvalidPath, {}};
+    }
+
+    QFile file(path);
+    if (!file.exists() || file.size() <= 0
+            || !file.open(QIODevice::ReadOnly)) {
+        return {NoticeStatus::UnreadableFile, path};
+    }
+    file.close();
+
+    return {NoticeStatus::Ready, path};
 }
 
 } // namespace UserNoticeConfig
