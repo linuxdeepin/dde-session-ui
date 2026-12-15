@@ -45,28 +45,28 @@ widgets:
 - variable: m_acceptCheck
   type: QCheckBox *
   object_name: AcceptCheck
-  accessible_id: AcceptCheck
+  accessible_id: ''
   source_file: dde-license-dialog/src/content.cpp
   class_name: Content
   line: 50
 - variable: m_cancelBtn
   type: QPushButton *
   object_name: CancelBtn
-  accessible_id: CancelBtn
+  accessible_id: ''
   source_file: dde-license-dialog/src/content.cpp
   class_name: Content
   line: 51
 - variable: m_acceptBtn
   type: QPushButton *
   object_name: AcceptBtn
-  accessible_id: AcceptBtn
+  accessible_id: ''
   source_file: dde-license-dialog/src/content.cpp
   class_name: Content
   line: 52
 - variable: m_source
   type: QLabel *
   object_name: SourceLabel
-  accessible_id: SourceLabel
+  accessible_id: ''
   source_file: dde-license-dialog/src/content.cpp
   class_name: Content
   line: 53
@@ -87,7 +87,7 @@ widgets:
 - variable: m_title
   type: QLabel *
   object_name: TitleLabel
-  accessible_id: TitleLabel
+  accessible_id: ''
   source_file: dde-license-dialog/src/mainwindow.cpp
   class_name: MainWindow
   line: 39
