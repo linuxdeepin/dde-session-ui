@@ -331,7 +331,10 @@ void Window::updateScreenWindows()
         return;
     }
     while (m_screenWindows.size() < coverWindowCount) {
-        QWidget *screenWindow = new QWidget(nullptr, Qt::WindowStaysOnTopHint | Qt::Tool | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus);
+        Qt::WindowFlags flags = Qt::WindowStaysOnTopHint | Qt::Tool | Qt::FramelessWindowHint | Qt::WindowDoesNotAcceptFocus;
+        if (isX11Platform())
+            flags |= Qt::X11BypassWindowManagerHint;
+        QWidget *screenWindow = new QWidget(nullptr, flags);
         screenWindow->setAccessibleName("BlackWidgetScreenWindow");
         screenWindow->setAttribute(Qt::WA_ShowWithoutActivating);
         screenWindow->setAutoFillBackground(true);
@@ -339,8 +342,10 @@ void Window::updateScreenWindows()
         screenPal.setColor(QPalette::Window, Qt::black);
         screenWindow->setPalette(screenPal);
         screenWindow->setCursor(QCursor(Qt::BlankCursor));
-        Dtk::Widget::DPlatformWindowHandle handle(screenWindow, screenWindow);
-        handle.setWindowRadius(-1);
+        if (!isX11Platform()) {
+            Dtk::Widget::DPlatformWindowHandle handle(screenWindow, screenWindow);
+            handle.setWindowRadius(-1);
+        }
 
         QLabel *logo = new QLabel(screenWindow);
         logo->setAccessibleName("BlackWidgetLogo");
@@ -409,7 +414,8 @@ bool Window::ensurePlatformReady()
 
 void Window::initializePlatformWindow()
 {
-    if (m_platformWindowInitialized) {
+    // A DTK frame can leave the X11 bypass window dependent on a running WM.
+    if (isX11Platform() || m_platformWindowInitialized) {
         return;
     }
 
@@ -653,6 +659,9 @@ void BlackWidgetAdaptor::setActive(bool visible)
         if (visible) {
             Raise();
             w->setTimer();
+            // Process pending map and paint events before replying to the session manager.
+            if (isX11Platform())
+                QGuiApplication::sync();
         } else {
             releaseGrabDevicesHideBlack();
         }
