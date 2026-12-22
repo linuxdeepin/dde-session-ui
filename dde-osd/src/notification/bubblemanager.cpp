@@ -1,4 +1,4 @@
-﻿// SPDX-FileCopyrightText: 2014 - 2022 UnionTech Software Technology Co., Ltd.
+﻿// SPDX-FileCopyrightText: 2014 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -169,21 +169,6 @@ DCORE_USE_NAMESPACE
                      << "actions:" << actions << "hints:" << hints << "expireTimeout:" << expireTimeout;
 
             qDebug() << "servicePid" << servicePid << "appid" << appId;
-
-            if (!servicePid.isEmpty()) {
-                // 记录通知发送方
-                QString cmd = QString("grep \"Name:\" /proc/%1/status").arg(servicePid);
-                QProcess process;
-                QStringList args;
-                args << "-c";
-                args << cmd;
-                process.start("sh", args);
-                process.waitForReadyRead();
-                qDebug() << "cmd :" << cmd;
-                QString result = QString::fromUtf8(process.readAllStandardOutput());
-                qDebug() << "notify called by :" << result;
-                process.close();
-            }
         }
     }
 
