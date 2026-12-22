@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2015 - 2022 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2015 - 2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -206,17 +206,4 @@ const QString BubbleTool::getDeepinAppName(const QString &name)
 void BubbleTool::actionInvoke(const QString &actionId, EntityPtr entity)
 {
     qDebug() << "actionId:" << actionId;
-    QMap<QString, QVariant> hints = entity->hints();
-    QMap<QString, QVariant>::const_iterator i = hints.constBegin();
-    while (i != hints.constEnd()) {
-        QStringList args = i.value().toString().split(",");
-        if (!args.isEmpty()) {
-            QString cmd = args.first(); //命令
-            args.removeFirst();
-            if (i.key() == "x-deepin-action-" + actionId) {
-                QProcess::startDetached(cmd, args); //执行相关命令
-            }
-        }
-        ++i;
-    }
 }
