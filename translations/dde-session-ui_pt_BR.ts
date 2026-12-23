@@ -102,7 +102,7 @@
     <message>
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="103"/>
         <source>Repeat Password</source>
-        <translation>Repetir senha</translation>
+        <translation>Confirmar senha</translation>
     </message>
     <message>
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="111"/>
@@ -172,7 +172,7 @@
     <message>
         <location filename="../dde-user-notice/src/preLoginWindow.cpp" line="58"/>
         <source>OK</source>
-        <translation>Ok</translation>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
