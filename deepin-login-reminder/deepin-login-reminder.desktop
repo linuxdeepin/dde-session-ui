@@ -8,3 +8,4 @@ Terminal=false
 Categories=System;
 X-Deepin-AutoStart=true
 NoDisplay=true
+OnlyShowIn=Deepin;DDE;
