@@ -108,13 +108,11 @@ Content::Content(QWidget *parent)
 {
     m_scrollArea->setAccessibleName("ScrollArea");
     m_scrollArea->setObjectName("ScrollArea");
-    m_acceptCheck->setAccessibleName("AcceptCheck");
+    // 复选框/按钮/正文不设 AccessibleName：保留 objectName 供定位，
+    // 让 Qt 把可见文本作为可访问名暴露，AT 才能断言选项与按钮文案
     m_acceptCheck->setObjectName("AcceptCheck");
-    m_cancelBtn->setAccessibleName("CancelBtn");
     m_cancelBtn->setObjectName("CancelBtn");
-    m_acceptBtn->setAccessibleName("AcceptBtn");
     m_acceptBtn->setObjectName("AcceptBtn");
-    m_source->setAccessibleName("SourceLabel");
     m_source->setObjectName("SourceLabel");
     m_languageBtn->setAccessibleName("LanguageBtn");
     m_languageBtn->setObjectName("LanguageBtn");
@@ -125,10 +123,10 @@ Content::Content(QWidget *parent)
     setLayout(layout);
 
     DButtonBoxButton *btnChinese = new DButtonBoxButton("中文");
-    btnChinese->setAccessibleName("ChineseBtn");
+    btnChinese->setObjectName("ChineseBtn");
     btnChinese->setFixedSize(90, 36);
     DButtonBoxButton *btnEnginsh = new DButtonBoxButton("English");
-    btnEnginsh->setAccessibleName("EnglishBtn");
+    btnEnginsh->setObjectName("EnglishBtn");
     btnEnginsh->setFixedSize(90, 36);
     QList<DButtonBoxButton *> btnlist;
     btnlist.append(btnChinese);
@@ -266,6 +264,8 @@ void Content::setSource(const QString &source)
     file.close();
 
     m_source->setText(doc.toHtml());
+    // 可访问名用纯文本：QLabel 的默认可访问名是 HTML 源文本，断言时不可读
+    m_source->setAccessibleName(doc.toPlainText());
     updateWindowHeight();
 }
 

@@ -43,7 +43,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_handle->setWindowRadius(DefaultRadius);
 
     m_title->setObjectName("TitleLabel");
-    m_title->setAccessibleName("TitleLabel");
+    // 不设 AccessibleName：让 Qt 把标题文本作为可访问名暴露，AT 才能断言标题文案
     QWidget *widget = new QWidget(this);
     widget->setAccessibleName("MainWidget");
     widget->setFixedSize(430, 40);
