@@ -29,7 +29,7 @@ private:
 
     void setupSize();
     void setupUI();
-public slots:
+public Q_SLOTS:
     void HideShowToRaise(bool visible);
 };
 
@@ -41,7 +41,7 @@ public:
     explicit LowPowerAdaptor(QObject *parent);
     ~LowPowerAdaptor();
 
-public slots:
+public Q_SLOTS:
     void Raise();
     void Quit();
 };
