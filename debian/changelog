@@ -1,3 +1,11 @@
+dde-session-ui (6.1.1) unstable; urgency=medium
+
+  * fix: remove unsafe notification execution and PIN logging
+  * i18n: [dde-session-ui] Updates for project Deepin Desktop
+    Environment (#481)
+
+ -- Fangxun Zhao <zhaofangxun@uniontech.com>  Thu, 24 Dec 2026 19:29:53 +0800
+
 dde-session-ui (6.1.0) unstable; urgency=medium
 
   * feat: migrate pre-login user notice to Qt6
