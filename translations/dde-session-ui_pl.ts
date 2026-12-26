@@ -92,7 +92,7 @@
     <message>
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="48"/>
         <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation>Wskazówka będzie widoczna dla wszystkich użytkowników. Nie wprowadzaj tutaj swojego hasła.</translation>
+        <translation>Wskazówka jest widoczna dla wszystkich użytkowników. Nie podawaj tutaj swojego hasła.</translation>
     </message>
     <message>
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="69"/>
