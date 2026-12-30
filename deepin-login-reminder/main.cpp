@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2021 - 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2021-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -91,11 +91,11 @@ int start()
     bool needNotify = false;
     if ((info.spent.Max != -1) && (info.spent.Warn != -1) && (info.spent.Warn > daysLeft)) {
         needNotify = true;
-        body += " " + QString(QObject::tr("Your password will expire in %1 days")).arg(daysLeft);
+        body += " " + QObject::tr("Your password will expire in %n days", nullptr, daysLeft);
     }
     if (info.FailCountSinceLastLogin > 0) {
         needNotify = true;
-        body += "\n" + QString(QObject::tr("%1 login failures since the last successful login")).arg(info.FailCountSinceLastLogin);
+        body += "\n" + QObject::tr("%n login failures since the last successful login", nullptr, info.FailCountSinceLastLogin);
     }
     if (!needNotify) {
         return 0;
@@ -178,9 +178,9 @@ int checkPasswordExpired() {
         content += QString("<p>%1</p>").arg(QObject::tr("For security reasons, please change your password immediately."));
     } else if (expiredStatus == 1 && dayLeft > 0) {
         // 密码即将过期
-        body = QObject::tr("Your password will expire in %1 days. Please change it soon.").arg(dayLeft);
+        body = QObject::tr("Your password will expire in %n days. Please change it soon.", nullptr, dayLeft);
         content = QString("<p><b>%1</b></p>").arg(QObject::tr("Password Expiration Warning"));
-        content += QString("<p>%1</p>").arg(QObject::tr("Your password will expire in %1 days.").arg(dayLeft));
+        content += QString("<p>%1</p>").arg(QObject::tr("Your password will expire in %n days.", nullptr, dayLeft));
         content += QString("<p>%1</p>").arg(QObject::tr("Please change your password as soon as possible."));
     } else {
         // 其他情况
