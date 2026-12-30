@@ -1,3 +1,9 @@
+dde-session-ui (6.1.2) unstable; urgency=medium
+
+  * fix: explicitly find Qt6 GuiPrivate component on Qt >= 6.10
+
+ -- Fangxun Zhao <zhaofangxun@uniontech.com>  Wed, 30 Dec 2026 14:28:10 +0800
+
 dde-session-ui (6.1.1) unstable; urgency=medium
 
   * fix: remove unsafe notification execution and PIN logging
