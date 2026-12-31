@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2021 - 2023 UnionTech Software Technology Co., Ltd.
+// SPDX-FileCopyrightText: 2021-2026 UnionTech Software Technology Co., Ltd.
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
@@ -57,8 +57,8 @@ QString PwqualityManager::getErrorTips(PwqualityManager::ERROR_TYPE type, CheckT
     //通用校验规则
     QMap<int, QString> PasswordFlagsStrMap = {
         { PW_ERR_PASSWORD_EMPTY, tr("Password cannot be empty") },
-        { PW_ERR_LENGTH_SHORT, tr("Password must have at least %1 characters").arg(m_passwordMinLen) },
-        { PW_ERR_LENGTH_LONG, tr("Password must be no more than %1 characters").arg(m_passwordMaxLen) },
+        { PW_ERR_LENGTH_SHORT, tr("Password must have at least %n characters", nullptr, m_passwordMinLen) },
+        { PW_ERR_LENGTH_LONG, tr("Password must be no more than %n characters", nullptr, m_passwordMaxLen) },
         { PW_ERR_CHARACTER_INVALID, tr("Password can only contain English letters (case-sensitive), numbers or special symbols (~`!@#$%^&*()-_+=|\\{}[]:\"'<>,.?/)") },
         { PW_ERR_PALINDROME, tr("No more than %1 palindrome characters please").arg(passwordPalimdromeNum) },
         { PW_ERR_PW_MONOTONE, tr("No more than %1 monotonic characters please").arg(passwordMonotoneCharacterNum) },
