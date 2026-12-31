@@ -37,7 +37,7 @@
         <location filename="../dmemory-warning-dialog/src/dmemorywarningdialog.cpp" line="29"/>
         <source>Release</source>
         <comment>button</comment>
-        <translation>Uwolnij</translation>
+        <translation>Zwolnij</translation>
     </message>
     <message>
         <location filename="../dmemory-warning-dialog/src/dmemorywarningdialog.cpp" line="68"/>
@@ -58,7 +58,7 @@
     <message>
         <location filename="../dmemory-warning-dialog/src/dmemorywarningdialog.cpp" line="204"/>
         <source>Continue to open browser tab, %1MB memory is required</source>
-        <translation>Kontynuuj, aby otworzyć kartę w przeglądarce, wymagane jest %1 pamięci</translation>
+        <translation>Kontynuuj, aby otworzyć kartę w przeglądarce, wymagane jest %1MB pamięci</translation>
     </message>
     <message>
         <location filename="../dmemory-warning-dialog/src/dmemorywarningdialog.cpp" line="207"/>
@@ -92,7 +92,7 @@
     <message>
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="48"/>
         <source>The hint is visible to all users. Do not include the password here.</source>
-        <translation>Wskazówka będzie widoczna dla wszystkich użytkowników. Nie wprowadzaj tutaj swojego hasła.</translation>
+        <translation>Wskazówka jest widoczna dla wszystkich użytkowników. Nie podawaj tutaj swojego hasła.</translation>
     </message>
     <message>
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="69"/>
@@ -134,7 +134,7 @@
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="223"/>
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="236"/>
         <source>A stronger password is recommended: more than 8 characters, and contains 3 of the four character types: lowercase letters, uppercase letters, numbers, and symbols.</source>
-        <translation>Zalecamy użycie silniejszego hasła: dłuższe niż 8 znaków, zwierające 3 z czterech typów znaków: małe litery, duże litery, cyfry i symbole</translation>
+        <translation>Zalecamy użycie silniejszego hasła: dłuższe niż 8 znaków, zawierające 3 z czterech typów znaków: małe litery, duże litery, cyfry i symbole</translation>
     </message>
     <message>
         <location filename="../reset-password-dialog/passwordwidget.cpp" line="227"/>
@@ -258,7 +258,7 @@
     <message>
         <location filename="../deepin-login-reminder/main.cpp" line="86"/>
         <source>Login Reminder</source>
-        <translation>Przypomnienie danych logowania</translation>
+        <translation>Powiadomienie o logowaniu</translation>
     </message>
     <message>
         <location filename="../deepin-login-reminder/main.cpp" line="94"/>
@@ -289,7 +289,7 @@
         <location filename="../deepin-login-reminder/main.cpp" line="171"/>
         <location filename="../deepin-login-reminder/main.cpp" line="183"/>
         <source>Password Expiration Warning</source>
-        <translation>Ostrzeżenie wygaśnięcia hasła</translation>
+        <translation>Ostrzeżenie o wygaśnięciu hasła</translation>
     </message>
     <message>
         <location filename="../deepin-login-reminder/main.cpp" line="177"/>
