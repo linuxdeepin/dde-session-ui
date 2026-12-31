@@ -289,7 +289,7 @@
         <location filename="../deepin-login-reminder/main.cpp" line="171"/>
         <location filename="../deepin-login-reminder/main.cpp" line="183"/>
         <source>Password Expiration Warning</source>
-        <translation>Ostrzeżenie wygaśnięcia hasła</translation>
+        <translation>Ostrzeżenie o wygaśnięciu hasła</translation>
     </message>
     <message>
         <location filename="../deepin-login-reminder/main.cpp" line="177"/>
