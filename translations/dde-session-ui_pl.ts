@@ -258,7 +258,7 @@
     <message>
         <location filename="../deepin-login-reminder/main.cpp" line="86"/>
         <source>Login Reminder</source>
-        <translation>Przypomnienie danych logowania</translation>
+        <translation>Powiadomienie o logowaniu</translation>
     </message>
     <message>
         <location filename="../deepin-login-reminder/main.cpp" line="94"/>
